@@ -51,6 +51,11 @@ from scipy.stats import levene, bartlett
 # levene : 정규성과 상관없이 사용. 이상치에 민감, 어떤 분포도 사용이 가능.
 # bartlett : 정규성이 있을 때만 사용. 이상치에 덜민감, 정규분포일 때만 사용이 가능.
 levene_stat, levene_p = levene(male, female)
-print('p-value : ', levene_p)
+print('p-value : ', levene_p)   # 0.4956511606908871 > 0.05 등분산성 만족
 
+# 등분산성이 만족되므로 아래 명령 사용
+# two_sample = stats.ttest_ind(male, female, equal_var=True)
+
+# 등분산성이 만족되지 않을 경우 아래 명령 사용 (Welch's t-test)
+# two_sample = stats.ttest_ind(male, female, equal_var=False) 
 
